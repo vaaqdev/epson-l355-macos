@@ -1,5 +1,44 @@
 # Epson L355 — asistente para macOS
 
+> **Actualización v0.2.0-source-preview:** este repositorio investiga un port real,
+> no ofrece todavía un driver L355 completo. La impresión sigue sin resolver.
+> Véase [el informe de fuentes y limitaciones](docs/FEASIBILITY.md).
+
+## Backend real de escáner (experimental)
+
+Se añadió una receta para compilar **SANE epson2** desde un commit fijado, con destino
+macOS Intel 14+. No es otro enlace al instalador Epson: compila código C del backend.
+Todavía no se ha ejecutado la compilación ni verificado el escaneo L355 por Wi-Fi.
+
+- `scripts/build-sane-macos.sh`: genera un `.pkg` solo en un entorno macOS Intel,
+  comprueba arquitectura y dependencias y conserva el código fuente correspondiente.
+- `tools/scan.py`: invoca `scanimage` con configuración privada, timeout y sin sobrescribir archivos.
+- `sources.json`: revisiones exactas investigadas.
+- `ci/macos.yml`: workflow preparado, no activo por falta del permiso GitHub `workflow`.
+
+En un entorno macOS Intel con Xcode CLI Tools y las herramientas de compilación indicadas en el script:
+
+```sh
+bash scripts/build-sane-macos.sh
+```
+
+Tras instalar el paquete generado (si la compilación termina correctamente), con Python 3.9+ instalado:
+
+```sh
+# Consulta capacidades del backend; sí contacta al escáner indicado.
+python3 tools/scan.py 192.168.1.50
+# Intenta escanear a un archivo NUEVO; resultado Wi-Fi no garantizado.
+python3 tools/scan.py 192.168.1.50 --output pagina.pnm --dpi 150
+```
+
+No hay binario macOS publicado. La prerelease de fuentes **no es un instalador funcional**.
+La CLI no agrega un escáner a Captura de Imagen. No se instala un perfil L375 haciéndolo pasar por L355.
+
+Pruebas disponibles desde Windows: `python -m unittest discover -s tests -v`.
+Usan un backend simulado, no una impresora real.
+
+## Asistente original (v0.1.0)
+
 Utilidad no oficial para preparar y diagnosticar una Epson **L355** por Wi-Fi en un Mac Intel. **No es un driver nuevo ni contiene software de Epson.** No confundir L355 con L3550.
 
 ## Estado y compatibilidad

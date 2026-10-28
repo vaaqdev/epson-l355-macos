@@ -1,0 +1,25 @@
+# Prepared workflow. Copy to .github/workflows only with GitHub workflow permission.
+name: Build experimental Intel SANE backend
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Python wrapper (no hardware)
+        run: python3 -m unittest discover -s tests -v
+      - name: Build tools
+        run: |
+          brew install autoconf automake libtool gettext pkgconf
+          echo "$(brew --prefix gettext)/bin" >> "$GITHUB_PATH"
+      - name: Build native backend and unsigned package
+        run: bash scripts/build-sane-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-sane-intel-not-hardware-tested
+          path: dist/
+          if-no-files-found: error

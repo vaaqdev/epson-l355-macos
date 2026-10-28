@@ -1,0 +1,14 @@
+{
+  "sane": {
+    "url": "https://gitlab.com/sane-project/backends.git",
+    "commit": "1052d69a6f5e9aab2032b1de27ab1f364c9b6553",
+    "license": "See upstream COPYING and per-file licenses"
+  },
+  "escpr_research_only": {
+    "url": "https://github.com/vmartins/epson-inkjet-printer-escpr.git",
+    "commit": "8e9d6ead3924c98f0545017d30844e0f1dcfeed2",
+    "version": "1.8.9",
+    "license": "GPL-2.0-or-later",
+    "l355_profile_present": false
+  }
+}
