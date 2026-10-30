@@ -9,6 +9,9 @@ impresión **13.45 (30-Jun-2026)** y el escáner ICA **5.8.23**.
 El gestor v0.3.0 instala una aplicación en `/Applications/Epson L355 Manager.app`.
 Desde ella puedes descargar y abrir los **instaladores originales de Epson**:
 
+**Build completado en Sequoia Intel:** [run verificado](https://github.com/vaaqdev/epson-l355-macos/actions/runs/40985142969).
+[Instalación, alcance y limitaciones de v0.3.0](docs/RELEASE-0.3.0.md).
+
 - Comprueba SHA-256 y firma del paquete; no modifica sus binarios ni su licencia.
 - El instalador Epson/Apple gestiona la actualización de sus componentes existentes.
 - Abre los ajustes de impresora e indica cómo abrir la utilidad oficial para limpieza
