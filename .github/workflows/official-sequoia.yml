@@ -1,0 +1,38 @@
+name: Inspect official L355 Sequoia installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect signed vendor package without executing it
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/official dist/official-report
+          curl --fail --location --retry 2 --output build/official/driver.dmg https://download.epson-europe.com/pub/download/6791/epson679101eu.dmg
+          echo '8c37286744ffecfdad4281854b7be4f753c3208a3d0a7f77bf84ae5363848e9e  build/official/driver.dmg' | shasum -a 256 -c -
+          hdiutil verify build/official/driver.dmg > dist/official-report/dmg-verification.txt
+          mkdir build/official/mount
+          hdiutil attach -readonly -nobrowse -mountpoint "$PWD/build/official/mount" build/official/driver.dmg
+          trap 'hdiutil detach "$PWD/build/official/mount"' EXIT
+          find build/official/mount -maxdepth 3 -print > dist/official-report/image-contents.txt
+          pkg="$(find "$PWD/build/official/mount" -name '*.pkg' -maxdepth 3 -print -quit)"
+          test -n "$pkg"
+          pkgutil --check-signature "$pkg" | tee dist/official-report/package-signature.txt
+          pkgutil --expand-full "$pkg" "$PWD/build/official/expanded"
+          find build/official/expanded -type f > dist/official-report/package-files.txt
+          find build/official/expanded -name 'Info.plist' -print -exec plutil -p {} \; > dist/official-report/bundle-info.txt
+          find build/official/expanded -type f -exec file {} + | grep -E 'Mach-O|PPD|PostScript' > dist/official-report/binaries.txt || true
+          grep -R -I -n -E 'L355|13\.45|clean|nozzle|head cleaning|EPSON Printer Utility' build/official/expanded --include='*.ppd' --include='*.plist' --include='Distribution' --include='PackageInfo' --include='*.strings' > dist/official-report/model-maintenance-matches.txt || true
+          sw_vers > dist/official-report/runner.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-sequoia-static-inspection
+          path: dist/official-report/
+          if-no-files-found: error
