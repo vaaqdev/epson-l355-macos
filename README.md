@@ -1,5 +1,29 @@
 # Epson L355 — asistente para macOS
 
+## Ruta recomendada: Sequoia 15 Intel, driver oficial actual
+
+Se encontró en **Epson Europa, con macOS 15 (Sequoia) seleccionado**, el driver de
+impresión **13.45 (30-Jun-2026)** y el escáner ICA **5.8.23**.
+[Paquetes oficiales, evidencias y limitaciones](docs/OFFICIAL-SEQUOIA.md).
+
+El gestor v0.3.0 instala una aplicación en `/Applications/Epson L355 Manager.app`.
+Desde ella puedes descargar y abrir los **instaladores originales de Epson**:
+
+- Comprueba SHA-256 y firma del paquete; no modifica sus binarios ni su licencia.
+- El instalador Epson/Apple gestiona la actualización de sus componentes existentes.
+- Abre los ajustes de impresora e indica cómo abrir la utilidad oficial para limpieza
+  de cabezales y prueba de inyectores, si esa utilidad está disponible.
+- No ejecuta limpiezas, reseteos de tinta ni trabajos automáticamente.
+- No incluye software propietario dentro del gestor. Necesita internet.
+
+Nuestro `.pkg` y nuestra aplicación no están firmados/notarizados por Apple.
+Los paquetes Epson se verifican por separado. Si macOS bloquea el gestor, puedes
+descargar directamente los originales desde la página oficial, sin desactivar Gatekeeper.
+El gestor no reemplaza el driver: facilita instalar el driver real y actualizado de Epson.
+La impresión, el escaneo y el mantenimiento Wi-Fi no se han probado en una L355 física.
+
+### Historial experimental (no es la ruta recomendada actual)
+
 > **Actualización v0.2.0-source-preview:** este repositorio investiga un port real,
 > no ofrece todavía un driver L355 completo. La impresión sigue sin resolver.
 > Véase [el informe de fuentes y limitaciones](docs/FEASIBILITY.md).
@@ -14,7 +38,7 @@ Todavía no se ha ejecutado la compilación ni verificado el escaneo L355 por Wi
   comprueba arquitectura y dependencias y conserva el código fuente correspondiente.
 - `tools/scan.py`: invoca `scanimage` con configuración privada, timeout y sin sobrescribir archivos.
 - `sources.json`: revisiones exactas investigadas.
-- `ci/macos.yml`: workflow preparado, no activo por falta del permiso GitHub `workflow`.
+- `.github/workflows/macos.yml`: workflow activo de compilación macOS Intel, ejecutable manualmente desde GitHub Actions.
 
 En un entorno macOS Intel con Xcode CLI Tools y las herramientas de compilación indicadas en el script:
 
@@ -33,6 +57,14 @@ python3 tools/scan.py 192.168.1.50 --output pagina.pnm --dpi 150
 
 No hay binario macOS publicado. La prerelease de fuentes **no es un instalador funcional**.
 La CLI no agrega un escáner a Captura de Imagen. No se instala un perfil L375 haciéndolo pasar por L355.
+
+### ¿Actualiza los drivers viejos de Epson?
+
+No. El `.pkg` previsto instala SANE en `/Library/EpsonL355Open/`, por separado.
+No desinstala ni reemplaza los paquetes de Epson, no modifica colas de impresión y no
+actualiza sus componentes de escáner/ICA. Instalar una versión futura de nuestro paquete
+podría actualizar nuestros propios archivos, no los controladores oficiales.
+No es todavía un reemplazo completo del software Epson.
 
 Pruebas disponibles desde Windows: `python -m unittest discover -s tests -v`.
 Usan un backend simulado, no una impresora real.
@@ -67,7 +99,7 @@ No requiere sudo, no envía telemetría y no descarga ni ejecuta paquetes autom�
 
 ## Desarrollo y releases
 
-La primera prerelease se empaqueta desde Windows y no ha sido ejecutada en macOS. El workflow de validación y publicación está preparado localmente, pero su subida está bloqueada por la falta del permiso OAuth `workflow`. No hay CI activa todavía. La build no tiene firma de Apple. Las futuras pruebas de CI tampoco certificarán compatibilidad con el hardware.
+La primera prerelease se empaquetó desde Windows. Desde el 29 de octubre de 2026 hay un workflow activo para intentar compilar SANE en macOS Intel y generar un paquete sin firma de Apple. El resultado debe comprobarse en GitHub Actions; una compilación exitosa no certifica compatibilidad con el hardware.
 
 Fuente oficial: https://www.epson.eu/en_EU/support/sc/epson-l355/s/s1164
 

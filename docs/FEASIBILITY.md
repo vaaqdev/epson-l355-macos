@@ -48,7 +48,7 @@ No implementa un plugin ICA ni garantiza integración con Captura de Imagen.
 | Binarios Mach-O / paquete macOS | No generados |
 | Impresión real L355 | No resuelta |
 | Escaneo Wi-Fi L355 | No verificado |
-| CI macOS | Bloqueada: token sin scope `workflow` |
+| CI macOS | Activada el 2026-10-29; resultado en GitHub Actions |
 
 No se llama “driver terminado” a esta entrega. Sin un entorno de compilación macOS accesible
 no se puede afirmar que el port compila; sin hardware tampoco se certifica impresión/escaneo.

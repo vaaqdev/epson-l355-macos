@@ -1,0 +1,19 @@
+{
+  "verified_on": "2026-10-29",
+  "model": "Epson L355",
+  "os": "macOS 15 (Sequoia)",
+  "support_url": "https://www.epson.eu/en_EU/support/sc/epson-l355/s/s1164?selected-os=macOS%2015%20%28Sequoia%29",
+  "print": {
+    "version": "13.45",
+    "published": "2026-06-30",
+    "url": "https://download.epson-europe.com/pub/download/6791/epson679101eu.dmg",
+    "sha256": "8c37286744ffecfdad4281854b7be4f753c3208a3d0a7f77bf84ae5363848e9e"
+  },
+  "scanner_ica": {
+    "version": "5.8.23",
+    "published": "2024-05-22",
+    "url": "https://download.epson-europe.com/pub/download/6626/epson662670eu.dmg",
+    "sha256": "3dee4cd767cb069e2dbe84397f91aebd12061a2181f517a59a28efa52ed0b1e2"
+  },
+  "notice": "Original Epson packages, not a new open-source driver. Download directly from Epson; do not redistribute or modify vendor binaries. Hardware functionality not tested."
+}

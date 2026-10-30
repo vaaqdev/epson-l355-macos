@@ -9,6 +9,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Test manifest and wrappers
+        run: python3 -m unittest discover -s tests -v
       - name: Inspect signed vendor package without executing it
         shell: bash
         run: |
@@ -30,6 +32,33 @@ jobs:
           find build/official/expanded -type f -exec file {} + | grep -E 'Mach-O|PPD|PostScript' > dist/official-report/binaries.txt || true
           grep -R -I -n -E 'L355|13\.45|clean|nozzle|head cleaning|EPSON Printer Utility' build/official/expanded --include='*.ppd' --include='*.plist' --include='Distribution' --include='PackageInfo' --include='*.strings' > dist/official-report/model-maintenance-matches.txt || true
           sw_vers > dist/official-report/runner.txt
+          modeldir="$(find build/official/expanded -type d -name 'L355 Series.data' -print -quit)"
+          test -n "$modeldir"
+          cp "$modeldir/Contents/Resources/SupportPrinter.xml" dist/official-report/L355-SupportPrinter.xml
+          cp "$modeldir/Contents/Resources/CommandFilterInfo.xml" dist/official-report/L355-CommandFilterInfo.xml
+          utilitystrings="$(find build/official/expanded -path '*UTL355 Series_A.bundle/Contents/Resources/English.lproj/Localizable.strings' -print -quit)"
+          if [[ -n "$utilitystrings" ]]; then
+            plutil -p "$utilitystrings" > dist/official-report/L355-maintenance-strings.txt
+          fi
+          curl --fail --location --retry 2 --output build/official/scanner.dmg https://download.epson-europe.com/pub/download/6626/epson662670eu.dmg
+          echo '3dee4cd767cb069e2dbe84397f91aebd12061a2181f517a59a28efa52ed0b1e2  build/official/scanner.dmg' | shasum -a 256 -c -
+          hdiutil verify build/official/scanner.dmg > dist/official-report/scanner-dmg-verification.txt
+          mkdir build/official/scanner-mount
+          hdiutil attach -readonly -nobrowse -mountpoint "$PWD/build/official/scanner-mount" build/official/scanner.dmg
+          trap 'hdiutil detach "$PWD/build/official/scanner-mount"; hdiutil detach "$PWD/build/official/mount"' EXIT
+          scannerpkg="$(find "$PWD/build/official/scanner-mount" -maxdepth 3 -name '*.pkg' -print -quit)"
+          test -n "$scannerpkg"
+          pkgutil --check-signature "$scannerpkg" | tee dist/official-report/scanner-package-signature.txt
+          grep -q 'Seiko Epson Corporation (TXAEAV5RN4)' dist/official-report/scanner-package-signature.txt
+      - name: Build manager installer (no vendor binaries bundled)
+        run: bash scripts/build-manager-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l355-manager-sequoia-installer
+          path: |
+            dist/Epson-L355-Manager-0.3.0.pkg
+            dist/manager-SHA256SUMS.txt
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
