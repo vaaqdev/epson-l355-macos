@@ -47,3 +47,20 @@ Run: https://github.com/vaaqdev/epson-l355-macos/actions/runs/40984244879
 
 Esto establece presencia de componentes, no que sus funciones hayan sido ejecutadas
 con una impresora ni que la red del usuario permita detectarla.
+
+## Verificación adicional del mantenimiento y escáner
+
+Run: https://github.com/vaaqdev/epson-l355-macos/actions/runs/40984568892
+
+- El instalador ICA tiene firma Epson `TXAEAV5RN4` y `pkgutil` informa notarización
+  de confianza de Apple.
+- El recurso L355 `CommandFilterInfo.xml` es realmente un plist binario:
+  `HeadCleaningPatternNum=3`, `NozzleCheckPatternNum=14`, `SuppliesLevelPatternNum=1000`.
+  Estos números son referencias internas: no se usan como comandos de red inventados.
+- Los recursos de texto de `UTL355 Series_A.bundle` incluyen Head Cleaning,
+  Nozzle Check y Print Head Alignment. Esto respalda la existencia de interfaz de
+  mantenimiento para ese modelo, no su funcionamiento físico comprobado.
+- REA identifica el plist extraído por SHA-256
+  `c86769703d536e61f0e80be97ed340e6a1030c012733dc7023811f1224e2e8db`,
+  pero su operación `inspect_plist` está bloqueada en este host por requerir macOS.
+  Los valores anteriores se corroboraron localmente con `plistlib`, sin ejecutar código Epson.
