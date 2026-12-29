@@ -6,10 +6,10 @@ Se encontró en **Epson Europa, con macOS 15 (Sequoia) seleccionado**, el driver
 impresión **13.45 (30-Jun-2026)** y el escáner ICA **5.8.23**.
 [Paquetes oficiales, evidencias y limitaciones](docs/OFFICIAL-SEQUOIA.md).
 
-El gestor v0.3.1 (instalador `vaaqdev.pkg`) instala una aplicación en `/Applications/Epson L355 Manager.app`.
+El gestor v0.3.2 (instalador `Epson-L355-Vaaq-Maintained.pkg`, identificador `dev.vaaqdev.l355.manager`) instala una aplicación en `/Applications/Epson L355 Manager.app`.
 Desde ella puedes descargar y abrir los **instaladores originales de Epson**:
 
-[Instalación, alcance y limitaciones de v0.3.1](docs/RELEASE-0.3.1.md).
+[Instalación, alcance y limitaciones de v0.3.2](docs/RELEASE-0.3.2.md).
 
 - Comprueba SHA-256 y firma del paquete; no modifica sus binarios ni su licencia.
 - El instalador Epson/Apple gestiona la actualización de sus componentes existentes.

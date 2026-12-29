@@ -15,5 +15,13 @@ class SequoiaSettingsPaneTests(unittest.TestCase):
                 self.assertNotIn(LEGACY_PANE, text)
 
 
+class PackageIdentityTests(unittest.TestCase):
+    def test_builder_uses_vaaqdev_publisher_and_expected_filename(self):
+        text = (ROOT / "scripts/build-manager-macos.sh").read_text(encoding="utf-8")
+        self.assertIn("dev.vaaqdev.l355.manager", text)
+        self.assertNotIn("dev.vaaq.l355", text)
+        self.assertIn("Epson-L355-Vaaq-Maintained.pkg", text)
+
+
 if __name__ == "__main__":
     unittest.main()

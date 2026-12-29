@@ -15,6 +15,6 @@ jobs:
         with:
           name: l355-manager-sequoia-installer
           path: |
-            dist/vaaqdev.pkg
-            dist/vaaqdev-SHA256SUMS.txt
+            dist/Epson-L355-Vaaq-Maintained.pkg
+            dist/Epson-L355-Vaaq-Maintained-SHA256SUMS.txt
           if-no-files-found: error

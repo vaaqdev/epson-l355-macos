@@ -1,18 +1,25 @@
-# vaaqdev.pkg — Epson L355 Manager 0.3.1 — Sequoia 15
+# Epson-L355-Vaaq-Maintained.pkg — Epson L355 Manager 0.3.2 — Sequoia 15
 
 Instalador compilado y empaquetado en un runner **macOS 15** con `scripts/build-manager-macos.sh`.
-Instala la misma aplicación `/Applications/Epson L355 Manager.app` y no incluye
-binarios propietarios de Epson.
+Instala la aplicación `/Applications/Epson L355 Manager.app` y no incluye binarios
+propietarios de Epson.
 
-## Cambios respecto a 0.3.0
+## Identidad del paquete
 
-- **Abrir ajustes de impresora corregido para Sequoia:** ahora usa el panel real de
+- Archivo: `Epson-L355-Vaaq-Maintained.pkg` (suma SHA-256 en `Epson-L355-Vaaq-Maintained-SHA256SUMS.txt`).
+- Identificador del paquete y del bundle: `dev.vaaqdev.l355.manager` (publisher `vaaqdev`).
+- Versión del paquete: `0.3.2`.
+- Applet universal (x86_64 + arm64), mínimo macOS 15.0.
+
+## Cambios
+
+- **Abrir ajustes de impresora corregido para Sequoia:** usa el panel real de
   macOS 13–26, `x-apple.systempreferences:com.apple.Print-Scan-Settings.extension`,
   en lugar del identificador antiguo `com.apple.preference.printfax`.
-- **Paquete renombrado a `vaaqdev.pkg`** (suma SHA-256 en `vaaqdev-SHA256SUMS.txt`).
-- Textos actualizados de Sonoma a Sequoia 15; el applet empaquetado es universal
-  (x86_64 + arm64) con mínimo macOS 15.0.
-- Prueba automática nueva que verifica el identificador del panel de Ajustes.
+- **Publisher `vaaqdev`:** identificadores cambiados de `dev.vaaq.l355.manager`
+  a `dev.vaaqdev.l355.manager`; nombre de archivo `Epson-L355-Vaaq-Maintained.pkg`.
+- Textos actualizados de Sonoma a Sequoia 15.
+- Pruebas automáticas que verifican el panel de Ajustes y la identidad del paquete.
 
 ## Contenido del gestor
 
@@ -33,7 +40,8 @@ binarios propietarios de Epson.
 
 - Nuestro `.pkg` y la app no tienen firma Developer ID ni notarización Apple (solo sello
   ad-hoc de integridad). Si Gatekeeper lo bloquea: clic derecho → Abrir, o Ajustes →
-  Privacidad y seguridad → Abrir de todos modos.
+  Privacidad y seguridad → Abrir de todos modos. Sin certificado de desarrollador de Apple,
+  macOS no mostrará un "publisher" firmado; el identificador es `dev.vaaqdev.l355.manager`.
 - No se ejecutó el flujo interactivo en un Mac físico ni se probaron impresión, escaneo
   o mantenimiento Wi-Fi con una L355 real.
 - Los hashes fijados fallan si Epson reemplaza el DMG; es intencional por seguridad.

@@ -52,7 +52,7 @@ fi
 mkdir -p "$WORK/stage/Library/EpsonL355Open/licenses"
 cp COPYING LICENSE* "$WORK/stage/Library/EpsonL355Open/licenses/" 2>/dev/null || cp COPYING "$WORK/stage/Library/EpsonL355Open/licenses/"
 cp "$ROOT/tools/scan.py" "$WORK/stage/Library/EpsonL355Open/scan.py"
-pkgbuild --root "$WORK/stage" --identifier dev.vaaq.l355.sane.experimental \
+pkgbuild --root "$WORK/stage" --identifier dev.vaaqdev.l355.sane.experimental \
   --version 0.2.0 --install-location / "$ROOT/dist/l355-sane-intel-experimental.pkg"
 # Publish the corresponding source alongside any GPL backend binary.
 git archive --format=tar --prefix=sane-source/ HEAD | gzip > "$ROOT/dist/sane-corresponding-source.tar.gz"
