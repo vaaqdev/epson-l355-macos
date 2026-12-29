@@ -18,8 +18,8 @@ codesign --force --sign - "$APP"
 codesign --verify --deep --strict "$APP"
 # No proprietary payload, privileged postinstall, driver replacement or cleanup job.
 pkgbuild --root "$WORK/root" --identifier dev.vaaq.l355.manager \
-  --version 0.3.0 --install-location / "$ROOT/dist/Epson-L355-Manager-0.3.0.pkg"
-pkgutil --expand-full "$ROOT/dist/Epson-L355-Manager-0.3.0.pkg" "$WORK/check"
+  --version 0.3.1 --install-location / "$ROOT/dist/vaaqdev.pkg"
+pkgutil --expand-full "$ROOT/dist/vaaqdev.pkg" "$WORK/check"
 find "$WORK/check" -name 'vendor-install.sh' -print | grep -q .
 cd "$ROOT/dist"
-shasum -a 256 Epson-L355-Manager-0.3.0.pkg > manager-SHA256SUMS.txt
+shasum -a 256 vaaqdev.pkg > vaaqdev-SHA256SUMS.txt

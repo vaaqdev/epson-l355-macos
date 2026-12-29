@@ -31,7 +31,7 @@ case "${1:-help}" in
     require_mac
     printf 'Arquitectura: %s\n' "$(uname -m)"
     sw_vers
-    printf '%s\n' 'Base prevista: Sonoma 14 Intel. Compatibilidad física no verificada.'
+    printf '%s\n' 'Destino: macOS 15 (Sequoia), Intel o Apple Silicon. Compatibilidad física no verificada.'
     ;;
   support)
     require_mac
@@ -39,7 +39,7 @@ case "${1:-help}" in
     ;;
   settings)
     require_mac
-    open 'x-apple.systempreferences:com.apple.preference.printfax'
+    open 'x-apple.systempreferences:com.apple.Print-Scan-Settings.extension'
     ;;
   diagnose)
     # Validar antes de cualquier acceso a la red.

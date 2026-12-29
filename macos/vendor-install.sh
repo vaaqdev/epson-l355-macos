@@ -14,7 +14,7 @@ case "${1:-}" in
     HASH=3dee4cd767cb069e2dbe84397f91aebd12061a2181f517a59a28efa52ed0b1e2
     ;;
   settings)
-    open 'x-apple.systempreferences:com.apple.preference.printfax'
+    open 'x-apple.systempreferences:com.apple.Print-Scan-Settings.extension'
     exit 0
     ;;
   maintenance)

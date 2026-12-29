@@ -1,16 +1,15 @@
 # Epson L355 — asistente para macOS
 
-## Ruta recomendada: Sequoia 15 Intel, driver oficial actual
+## Ruta recomendada: Sequoia 15 (Intel o Apple Silicon), driver oficial actual
 
 Se encontró en **Epson Europa, con macOS 15 (Sequoia) seleccionado**, el driver de
 impresión **13.45 (30-Jun-2026)** y el escáner ICA **5.8.23**.
 [Paquetes oficiales, evidencias y limitaciones](docs/OFFICIAL-SEQUOIA.md).
 
-El gestor v0.3.0 instala una aplicación en `/Applications/Epson L355 Manager.app`.
+El gestor v0.3.1 (instalador `vaaqdev.pkg`) instala una aplicación en `/Applications/Epson L355 Manager.app`.
 Desde ella puedes descargar y abrir los **instaladores originales de Epson**:
 
-**Build completado en Sequoia Intel:** [run verificado](https://github.com/vaaqdev/epson-l355-macos/actions/runs/40985142969).
-[Instalación, alcance y limitaciones de v0.3.0](docs/RELEASE-0.3.0.md).
+[Instalación, alcance y limitaciones de v0.3.1](docs/RELEASE-0.3.1.md).
 
 - Comprueba SHA-256 y firma del paquete; no modifica sus binarios ni su licencia.
 - El instalador Epson/Apple gestiona la actualización de sus componentes existentes.
@@ -74,11 +73,11 @@ Usan un backend simulado, no una impresora real.
 
 ## Asistente original (v0.1.0)
 
-Utilidad no oficial para preparar y diagnosticar una Epson **L355** por Wi-Fi en un Mac Intel. **No es un driver nuevo ni contiene software de Epson.** No confundir L355 con L3550.
+Utilidad no oficial para preparar y diagnosticar una Epson **L355** por Wi-Fi. **No es un driver nuevo ni contiene software de Epson.** No confundir L355 con L3550.
 
 ## Estado y compatibilidad
 
-- Base prevista: macOS Sonoma 14, Intel (x86_64).
+- Base prevista: macOS 15 (Sequoia), Intel (x86_64) y Apple Silicon (arm64).
 - macOS posteriores: no verificados; no se garantiza compatibilidad.
 - Impresión y escáner físicos: pendientes de prueba con una L355 real.
 - La release contiene un asistente sin firma ni notarización, no un instalador de controladores.
